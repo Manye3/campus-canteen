@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" fill="none" stroke="#9fe6c1" stroke-opacity=".13">
+  <path id="curve" d="M55 -25C47 21 116 -11 118 42S172 55 178 102 216 121 243 136"/>
+  <use href="#curve" x="12" y="-8"/><use href="#curve" x="24" y="-16"/>
+  <use href="#curve" x="36" y="-24"/><use href="#curve" x="48" y="-32"/>
+  <use href="#curve" x="60" y="-40"/><use href="#curve" x="72" y="-48"/>
+  <use href="#curve" x="84" y="-56"/><use href="#curve" x="96" y="-64"/>
+</svg>

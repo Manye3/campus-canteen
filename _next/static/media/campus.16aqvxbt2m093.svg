@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 140" fill="none">
+  <!-- Campus and trees -->
+  <path d="M3 119H438" stroke="#aecabc" stroke-width="2" stroke-linecap="round"/>
+  <path d="M34 119V80h27V65h33v54M97 119V57h20V43h27v76M154 119V78h28v41M319 119V69h36v50M359 119V54h35v65" fill="#e0ebe2"/>
+  <path d="M61 118V74h92v44" fill="#c5dfd0"/>
+  <path d="M51 75l56-29 56 29Z" fill="#92bfac"/>
+  <path d="M63 77h88M68 84v27m16-27v27m15-27v27m16-27v27m16-27v27m16-27v27M60 114h95" stroke="#f5f8f3" stroke-width="6"/>
+  <path d="M107 49V23" stroke="#6e9f89" stroke-width="2"/>
+  <path d="M108 24l21 6-21 7" fill="#f69c59"/>
+  <circle cx="107" cy="63" r="5" fill="#f5f8f3"/>
+  <g id="tree">
+    <path d="M26 104C7 104 17 65 26 65S46 104 26 104" fill="#8bc4a4"/>
+    <path d="M26 118V82m0 15-6-7m6 3 5-6" stroke="#318263" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <use href="#tree" x="20" transform="translate(8 30) scale(.75)"/>
+  <use href="#tree" x="137"/><use href="#tree" x="388"/>
+  <path d="M163 48h47m-33-8h18m179-8h30" stroke="#c5dfd0" stroke-width="3" stroke-linecap="round"/>
+  <!-- A route from the canteen to the pin -->
+  <path d="M12 55C30 7 89 6 140 28S243 6 303 26 309 96 355 95" stroke="#68ad90" stroke-dasharray="5 6" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="359" cy="96" rx="15" ry="3" fill="#a9cdb7"/>
+  <path d="M359 94c-5-7-24-26-24-40a24 24 0 0 1 48 0c0 14-19 33-24 40Z" fill="#ef7939"/>
+  <circle cx="359" cy="53" r="9" fill="#fff9ed"/>
+  <!-- Delivery scooter -->
+  <ellipse cx="252" cy="120" rx="80" ry="5" fill="#c9dcd0"/>
+  <g stroke="#113e34" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+    <g id="wheel">
+      <circle cx="209" cy="105" r="16" fill="#183c35"/>
+      <circle cx="209" cy="105" r="9" fill="#f5f8ed"/>
+      <circle cx="209" cy="105" r="2" fill="#183c35"/>
+    </g>
+    <use href="#wheel" x="86"/>
+    <path d="M296 105 277 51h-14" stroke-width="5"/>
+    <path d="M277 54c7-8 15-7 17-5v12h-13" fill="#ffc86f"/>
+    <path d="M268 60h14l9 26q-14 0-20 19h-31V94h19c6-3 15-18 9-34Z" fill="#28ac85"/>
+    <path d="M181 103q-3-30 40-30 22 0 24 30Z" fill="#129873"/>
+    <path d="M277 96c6-18 31-19 40 0Z" fill="#27b88d"/>
+    <rect x="208" y="69" width="40" height="9" rx="4" fill="#163d35"/>
+    <rect x="182" y="38" width="40" height="35" rx="5" fill="#ffa150"/>
+    <path d="M182 48h40m-19-10v10" />
+    <path d="M197 61h12" stroke="#fff6db" stroke-width="4"/>
+    <path d="M195 92q5-6 17-6" stroke="#a9f0cb" />
+    <path d="M266 53l-5-10h-5"/>
+    <ellipse cx="255" cy="42" rx="6" ry="4" fill="#faf7e8"/>
+  </g>
+</svg>
