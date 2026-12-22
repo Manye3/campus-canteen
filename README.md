@@ -62,11 +62,13 @@ For custom settings copy the relevant `.env.example` to `.env` in the same direc
 
 | File | Variable | Default | Purpose |
 | --- | --- | --- | --- |
-| `frontend/.env` | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | Public API origin without `/api`, set at build time |
+| `frontend/.env` | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` in development, same origin in production | Optional public API origin without `/api`, set at build time |
 | `backend/.env` | `CLIENT_ORIGIN` | `http://localhost:3000` | Allowed browser origin, without a trailing slash |
 | `backend/.env` | `PORT` | `4000` | API port |
 
-Build the API from the repository root with `npm ci --include=dev && npm run build -w backend` and start it with `npm start -w backend`. For the Next.js client, use `frontend` as the hosting project's root with workspace access enabled. Set the two origins to the corresponding HTTPS URLs, then rebuild the client. Use HTTPS for browser location access outside localhost.
+For a single Node web service, use `npm ci --include=dev && npm run build` as the build command and `npm start` as the start command from the repository root. Leave `NEXT_PUBLIC_API_URL` unset. Next.js exports the page to `frontend/out` and Express serves it alongside the API. After a local production build, open http://localhost:4000. Use HTTPS for browser location access outside localhost.
+
+For separate hosting, set `NEXT_PUBLIC_API_URL` to the API origin before building the frontend. Set `CLIENT_ORIGIN` to the frontend origin on the API server.
 
 ## Limitations
 

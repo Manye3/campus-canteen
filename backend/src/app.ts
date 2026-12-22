@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
 import { z } from "zod";
@@ -77,6 +78,9 @@ export function createApp() {
     const matches = name ? quotes.filter((q) => q.canteenSlug === name) : quotes;
     res.set("Cache-Control", "no-store").json(matches.slice(0, limit));
   });
+
+  // Serve only the static Next.js export, never the source or environment files.
+  app.use(express.static(fileURLToPath(new URL("../../frontend/out/", import.meta.url))));
 
   app.use((_req, res) => {
     res.status(404).json({ error: "Route not found" });

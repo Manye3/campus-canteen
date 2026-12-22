@@ -11,7 +11,9 @@ export type Quote = {
   total: number;
 };
 
-const base = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+// Express serves the built page and API together. Development uses two ports.
+const defaultOrigin = process.env.NODE_ENV === "development" ? "http://localhost:4000" : "";
+const base = (process.env.NEXT_PUBLIC_API_URL || defaultOrigin).replace(/\/$/, "");
 
 export async function request<T>(path: string, options?: RequestInit): Promise<T> {
   let response: Response;
