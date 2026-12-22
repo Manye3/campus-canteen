@@ -1,6 +1,6 @@
 import { ChevronDown, History, MapPinned, ReceiptText, Truck } from "lucide-react";
 import { useEffect, useState } from "react";
-import { type Canteen, type Quote, request } from "./api";
+import { api, type Canteen, type Quote } from "./api";
 import { inr } from "./money";
 
 function distance(meters: number) {
@@ -68,8 +68,8 @@ export function RecentQuotes({ canteens, lastSaved }: { canteens: Canteen[]; las
     let active = true;
     setQuotes(null);
     setError("");
-    const query = filter ? `?canteen=${encodeURIComponent(filter)}` : "";
-    request<Quote[]>(`quotes${query}`)
+    api
+      .listQuotes(filter)
       .then((data) => {
         if (active) setQuotes(data);
       })

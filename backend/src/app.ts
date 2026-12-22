@@ -4,6 +4,7 @@ import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
 import { z } from "zod";
 import { canteens } from "./canteens.js";
+import { createHistory } from "./history.js";
 import { calculatePrice, distanceMeters } from "./pricing.js";
 
 const slug = z.string().trim().min(1).max(80);
@@ -15,12 +16,9 @@ const quoteInput = z.object({
   orderTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Expected HH:MM in 24-hour time"),
 });
 
-type Quote = NonNullable<ReturnType<typeof calculatePrice>> & { id: string; canteenSlug: string };
-const limit = 20;
-
 export function createApp() {
   const app = express();
-  const quotes: Quote[] = [];
+  const history = createHistory();
 
   app.disable("x-powered-by");
   app.use(
@@ -56,10 +54,7 @@ export function createApp() {
     }
 
     const quote = { id: `q_${randomUUID()}`, canteenSlug, ...price };
-    quotes.unshift(quote);
-    // Keep 20 per canteen so a busy canteen never evicts another's history.
-    const oldest = quotes.filter((q) => q.canteenSlug === canteenSlug)[limit];
-    if (oldest) quotes.splice(quotes.indexOf(oldest), 1);
+    history.save(quote);
 
     res.status(201).json(quote);
   });
@@ -75,8 +70,7 @@ export function createApp() {
       res.status(404).json({ error: "Unknown canteen" });
       return;
     }
-    const matches = name ? quotes.filter((q) => q.canteenSlug === name) : quotes;
-    res.set("Cache-Control", "no-store").json(matches.slice(0, limit));
+    res.set("Cache-Control", "no-store").json(history.recent(name));
   });
 
   // Serve only the static Next.js export, never the source or environment files.

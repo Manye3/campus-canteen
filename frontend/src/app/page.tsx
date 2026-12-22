@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { type Canteen, type Quote, request } from "../api";
+import { api, type Canteen, isPreview, type Quote } from "../api";
 import { toPaise } from "../money";
 import { QuoteSummary, RecentQuotes } from "../quotes";
 
@@ -85,7 +85,8 @@ export default function Home() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry must refetch the same URL.
   useEffect(() => {
     let active = true;
-    request<Canteen[]>("canteens")
+    api
+      .listCanteens()
       .then((list) => {
         if (!active) return;
         if (!list.length) throw new Error("No canteens are available.");
@@ -159,16 +160,12 @@ export default function Home() {
     }
     setBusy(true);
     try {
-      const result = await request<Quote>("quotes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          canteenSlug: slug,
-          cartValue,
-          userLat: Number(lat),
-          userLon: Number(lon),
-          orderTime: time,
-        }),
+      const result = await api.saveQuote({
+        canteenSlug: slug,
+        cartValue,
+        userLat: Number(lat),
+        userLon: Number(lon),
+        orderTime: time,
       });
       setQuote(result);
       setLastSaved(result.id);
@@ -187,6 +184,9 @@ export default function Home() {
         <div className="hero">
           <h1>Delivery quote</h1>
           <p>Check the cost of delivery from your campus canteen.</p>
+          {isPreview && (
+            <p className="text-sm">Browser preview · Quotes stay in this tab until you reload.</p>
+          )}
         </div>
         <div className="grid items-stretch md:grid-cols-[1.2fr_1fr] gap-6">
           <form className="panel" onSubmit={submit} onChange={clearResult}>

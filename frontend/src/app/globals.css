@@ -16,7 +16,7 @@ body {
 .wrap { width: min(1032px, 92%); margin: auto; }
 .hero {
   padding: 38px 0 32px;
-  background: url("/campus.svg") right 55% / auto 94% no-repeat;
+  background: url("../../public/campus.svg") right 55% / min(44%, 450px) auto no-repeat;
 }
 h1 { font-size: clamp(34px, 4vw, 46px); font-weight: 750; letter-spacing: -0.045em; line-height: 1.15; }
 .hero p { color: var(--color-muted); margin-top: 8px; }
@@ -77,7 +77,7 @@ select { appearance: none; padding: 0 40px; }
 }
 .primary:hover { background: #075d4b; }
 .summary {
-  background: #103f35 url("/contours.svg") right top / 205px auto no-repeat;
+  background: #103f35 url("../../public/contours.svg") right top / 205px auto no-repeat;
   display: flex;
   flex-direction: column;
   color: white;
