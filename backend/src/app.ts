@@ -33,7 +33,8 @@ export function createApp() {
     const input = quoteInput.safeParse(req.body);
     if (!input.success) {
       const issue = input.error.issues[0];
-      res.status(400).json({ error: `${issue.path[0] ?? "body"}: ${issue.message}` });
+      const field = String(issue.path[0] ?? "body");
+      res.status(400).json({ error: `${field}: ${issue.message}` });
       return;
     }
 
