@@ -48,7 +48,6 @@ label { font-size: 14px; font-weight: 600; min-width: 0; }
 }
 .currency { font-size: 17px; font-weight: 500; }
 .field .end { left: auto; right: 14px; }
-.field input { padding-left: 34px; }
 input, select {
   display: block;
   color: #192e29;
@@ -64,6 +63,7 @@ input, select {
   margin-top: 6px;
 }
 input::placeholder { color: #76847f; }
+.field input { padding-left: 34px; }
 select { appearance: none; padding: 0 40px; }
 .filter select { margin: 0; padding-left: 14px; height: 39px; font-size: 14px; }
 :focus-visible { outline: 3px solid #21a483; outline-offset: 3px; }
@@ -84,9 +84,8 @@ select { appearance: none; padding: 0 40px; }
   padding: 28px 32px;
   overflow-wrap: anywhere;
 }
-.summary h2 svg { color: #a5efc1; }
+.distance svg, .summary h2 svg { color: #a5efc1; }
 .distance { background: #ffffff12; border: 1px solid #ffffff1f; padding: 13px 16px; border-radius: 12px; margin: 25px 0; }
-.distance svg { color: #a5efc1; }
 .summary dt { color: #e0eee8; }
 .summary dd { font-weight: 600; text-align: right; }
 .summary .row { gap: 12px; }

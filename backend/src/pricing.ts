@@ -1,14 +1,15 @@
 type Point = { lat: number; lon: number };
 
 function radians(degrees: number) {
-  return degrees * Math.PI / 180;
+  return (degrees * Math.PI) / 180;
 }
 
 export function distanceMeters(from: Point, to: Point) {
   const earthRadius = 6_371_000;
   const dLat = radians(to.lat - from.lat);
   const dLon = radians(to.lon - from.lon);
-  const a = Math.sin(dLat / 2) ** 2 +
+  const a =
+    Math.sin(dLat / 2) ** 2 +
     Math.cos(radians(from.lat)) * Math.cos(radians(to.lat)) * Math.sin(dLon / 2) ** 2;
 
   // Rounding error at opposite points on Earth can put a just above 1.

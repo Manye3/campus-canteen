@@ -1,6 +1,15 @@
 "use client";
 
-import { Bike, BookOpen, ChevronDown, ClipboardList, Crosshair, ReceiptText, Store, X } from "lucide-react";
+import {
+  Bike,
+  BookOpen,
+  ChevronDown,
+  ClipboardList,
+  Crosshair,
+  ReceiptText,
+  Store,
+  X,
+} from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { type Canteen, type Quote, request } from "../api";
 import { toPaise } from "../money";
@@ -12,8 +21,12 @@ function Header() {
     <header className="bg-white border-b border-line">
       <div className="wrap flex items-center justify-between h-17">
         <div className="flex items-center gap-2.5 font-bold text-[22px] tracking-tight">
-          <span className="grid place-items-center bg-brand rounded-xl text-white size-10"><Bike size={26} /></span>
-          <span>Campus<span className="text-brand">Bite</span></span>
+          <span className="grid place-items-center bg-brand rounded-xl text-white size-10">
+            <Bike size={26} />
+          </span>
+          <span>
+            Campus<span className="text-brand">Bite</span>
+          </span>
         </div>
         <button type="button" className="link" onClick={() => guide.current?.showModal()}>
           <BookOpen size={17} /> Fee guide
@@ -21,12 +34,19 @@ function Header() {
         <dialog ref={guide} className="panel m-auto w-[min(420px,92vw)] backdrop:bg-black/40">
           <div className="row">
             <h2>How fees work</h2>
-            <button type="button" aria-label="Close fee guide" onClick={() => guide.current?.close()}><X /></button>
+            <button type="button" aria-label="Close fee guide" onClick={() => guide.current?.close()}>
+              <X />
+            </button>
           </div>
           <ul className="list-disc pl-5 space-y-3 mt-5 text-sm leading-6">
-            <li>Delivery is available within 3,000 m of the canteen, measured in a straight line and rounded to the nearest metre.</li>
+            <li>
+              Delivery is available within 3,000 m of the canteen, measured in a straight line and
+              rounded to the nearest metre.
+            </li>
             <li>Orders below ₹150 are topped up to ₹150.</li>
-            <li>Delivery costs ₹20 for the first 500 m, then ₹5 for each additional 250 m or part of it.</li>
+            <li>
+              Delivery costs ₹20 for the first 500 m, then ₹5 for each additional 250 m or part of it.
+            </li>
             <li>From 22:00 to 05:59, the night fee is 10% of delivery, rounded up to a paisa.</li>
             <li>At ₹500 or more, delivery and night fees are waived.</li>
           </ul>
@@ -38,7 +58,7 @@ function Header() {
 
 function currentTime() {
   const now = new Date();
-  return [now.getHours(), now.getMinutes()].map(n => String(n).padStart(2, "0")).join(":");
+  return [now.getHours(), now.getMinutes()].map((n) => String(n).padStart(2, "0")).join(":");
 }
 
 export default function Home() {
@@ -58,17 +78,26 @@ export default function Home() {
   const locationRequest = useRef(0);
   const summary = useRef<HTMLElement>(null);
 
-  useEffect(() => { setTime(currentTime()); }, []);
+  useEffect(() => {
+    setTime(currentTime());
+  }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry must refetch the same URL.
   useEffect(() => {
     let active = true;
-    request<Canteen[]>("canteens").then(list => {
-      if (!active) return;
-      if (!list.length) throw new Error("No canteens are available.");
-      setCanteens(list);
-      setSlug(list[0].slug);
-    }).catch(e => { if (active) setLoadError(e.message); });
-    return () => { active = false; };
+    request<Canteen[]>("canteens")
+      .then((list) => {
+        if (!active) return;
+        if (!list.length) throw new Error("No canteens are available.");
+        setCanteens(list);
+        setSlug(list[0].slug);
+      })
+      .catch((e) => {
+        if (active) setLoadError(e.message);
+      });
+    return () => {
+      active = false;
+    };
   }, [attempt]);
 
   function clearResult() {
@@ -81,7 +110,7 @@ export default function Home() {
     setLocating(false);
   }
 
-  function useExample() {
+  function loadExample() {
     cancelLocation();
     clearResult();
     setSlug("north-canteen");
@@ -99,17 +128,24 @@ export default function Home() {
     }
     const id = ++locationRequest.current;
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(({ coords }) => {
-      if (id !== locationRequest.current) return;
-      setLat(String(coords.latitude));
-      setLon(String(coords.longitude));
-      setLocating(false);
-    }, e => {
-      if (id !== locationRequest.current) return;
-      setLocating(false);
-      setError(e.code === 1 ? "Location permission denied. Enter coordinates manually or use the example."
-        : "Could not find your location. Enter coordinates manually or use the example.");
-    }, { timeout: 10000 });
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        if (id !== locationRequest.current) return;
+        setLat(String(coords.latitude));
+        setLon(String(coords.longitude));
+        setLocating(false);
+      },
+      (e) => {
+        if (id !== locationRequest.current) return;
+        setLocating(false);
+        setError(
+          e.code === 1
+            ? "Location permission denied. Enter coordinates manually or use the example."
+            : "Could not find your location. Enter coordinates manually or use the example.",
+        );
+      },
+      { timeout: 10000 },
+    );
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -126,7 +162,13 @@ export default function Home() {
       const result = await request<Quote>("quotes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ canteenSlug: slug, cartValue, userLat: Number(lat), userLon: Number(lon), orderTime: time }),
+        body: JSON.stringify({
+          canteenSlug: slug,
+          cartValue,
+          userLat: Number(lat),
+          userLon: Number(lon),
+          orderTime: time,
+        }),
       });
       setQuote(result);
       setLastSaved(result.id);
@@ -149,55 +191,122 @@ export default function Home() {
         <div className="grid items-stretch md:grid-cols-[1.2fr_1fr] gap-6">
           <form className="panel" onSubmit={submit} onChange={clearResult}>
             <div className="row mb-5">
-              <h2><ClipboardList />Order details</h2>
-              <button type="button" className="link" disabled={!slug || busy} onClick={useExample}>Load example</button>
+              <h2>
+                <ClipboardList />
+                Order details
+              </h2>
+              <button type="button" className="link" disabled={!slug || busy} onClick={loadExample}>
+                Load example
+              </button>
             </div>
-            {loadError && <div role="alert" className="mb-3 text-sm text-red-800">{loadError}{" "}
-              <button className="underline" type="button" onClick={() => { setLoadError(""); setAttempt(attempt + 1); }}>Retry</button>
-            </div>}
+            {loadError && (
+              <div role="alert" className="mb-3 text-sm text-red-800">
+                {loadError}{" "}
+                <button
+                  className="underline"
+                  type="button"
+                  onClick={() => {
+                    setLoadError("");
+                    setAttempt(attempt + 1);
+                  }}
+                >
+                  Retry
+                </button>
+              </div>
+            )}
             <fieldset className="grid gap-4 min-w-0" disabled={busy}>
-              <label>Canteen
+              <label>
+                Canteen
                 <span className="field">
                   <Store size={18} />
-                  <select required disabled={!slug} value={slug} onChange={e => setSlug(e.target.value)}>
-                    {!slug && <option value="">{loadError ? "Unavailable" : "Loading canteens…"}</option>}
-                    {canteens.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+                  <select
+                    required
+                    disabled={!slug}
+                    value={slug}
+                    onChange={(e) => setSlug(e.target.value)}
+                  >
+                    {!slug && (
+                      <option value="">{loadError ? "Unavailable" : "Loading canteens…"}</option>
+                    )}
+                    {canteens.map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.name}
+                      </option>
+                    ))}
                   </select>
                   <ChevronDown size={17} className="end" />
                 </span>
               </label>
               <div className="pair">
-                <label>Cart value
+                <label>
+                  Cart value
                   <span className="field">
                     <span className="currency">₹</span>
-                    <input required inputMode="decimal" placeholder="0.00" value={cart} onChange={e => setCart(e.target.value)} />
+                    <input
+                      required
+                      inputMode="decimal"
+                      placeholder="0.00"
+                      value={cart}
+                      onChange={(e) => setCart(e.target.value)}
+                    />
                   </span>
                 </label>
-                <label>Order time
-                  <input type="time" required value={time} onChange={e => setTime(e.target.value)} />
+                <label>
+                  Order time
+                  <input type="time" required value={time} onChange={(e) => setTime(e.target.value)} />
                 </label>
               </div>
               <div className="row border-t border-line pt-4">
                 <h3>Delivery location</h3>
                 <button type="button" className="link" onClick={locate} disabled={locating}>
-                  <Crosshair size={16} />{locating ? "Locating…" : "Use my location"}
+                  <Crosshair size={16} />
+                  {locating ? "Locating…" : "Use my location"}
                 </button>
               </div>
               <div className="pair">
-                <label>Latitude
-                  <input type="number" step="any" min="-90" max="90" required placeholder="12.97160"
-                    value={lat} onChange={e => { cancelLocation(); setLat(e.target.value); }} />
+                <label>
+                  Latitude
+                  <input
+                    type="number"
+                    step="any"
+                    min="-90"
+                    max="90"
+                    required
+                    placeholder="12.97160"
+                    value={lat}
+                    onChange={(e) => {
+                      cancelLocation();
+                      setLat(e.target.value);
+                    }}
+                  />
                 </label>
-                <label>Longitude
-                  <input type="number" step="any" min="-180" max="180" required placeholder="77.59460"
-                    value={lon} onChange={e => { cancelLocation(); setLon(e.target.value); }} />
+                <label>
+                  Longitude
+                  <input
+                    type="number"
+                    step="any"
+                    min="-180"
+                    max="180"
+                    required
+                    placeholder="77.59460"
+                    value={lon}
+                    onChange={(e) => {
+                      cancelLocation();
+                      setLon(e.target.value);
+                    }}
+                  />
                 </label>
               </div>
-              {error && <p role="alert" className="bg-red-50 rounded-lg p-3 text-sm text-red-800">
-                {error}{error === "Out of delivery range" && ". Choose a location within 3 km of the canteen."}
-              </p>}
+              {error && (
+                <p role="alert" className="bg-red-50 rounded-lg p-3 text-sm text-red-800">
+                  {error}
+                  {error === "Out of delivery range" &&
+                    ". Choose a location within 3 km of the canteen."}
+                </p>
+              )}
               <button type="submit" disabled={!slug || locating || busy} className="primary">
-                <ReceiptText size={19} />{busy ? "Calculating…" : "Get delivery quote"}
+                <ReceiptText size={19} />
+                {busy ? "Calculating…" : "Get delivery quote"}
               </button>
             </fieldset>
           </form>

@@ -22,7 +22,9 @@ export function createApp() {
   const quotes: Quote[] = [];
 
   app.disable("x-powered-by");
-  app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:3000", methods: ["GET", "POST"] }));
+  app.use(
+    cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:3000", methods: ["GET", "POST"] }),
+  );
   app.use(express.json({ limit: "4kb", inflate: false }));
 
   app.get("/api/canteens", (_req, res) => {
@@ -39,7 +41,7 @@ export function createApp() {
     }
 
     const { canteenSlug, cartValue, userLat, userLon, orderTime } = input.data;
-    const canteen = canteens.find(c => c.slug === canteenSlug);
+    const canteen = canteens.find((c) => c.slug === canteenSlug);
     if (!canteen) {
       res.status(404).json({ error: "Unknown canteen" });
       return;
@@ -55,7 +57,7 @@ export function createApp() {
     const quote = { id: `q_${randomUUID()}`, canteenSlug, ...price };
     quotes.unshift(quote);
     // Keep 20 per canteen so a busy canteen never evicts another's history.
-    const oldest = quotes.filter(q => q.canteenSlug === canteenSlug)[limit];
+    const oldest = quotes.filter((q) => q.canteenSlug === canteenSlug)[limit];
     if (oldest) quotes.splice(quotes.indexOf(oldest), 1);
 
     res.status(201).json(quote);
@@ -68,11 +70,11 @@ export function createApp() {
       return;
     }
     const name = filter.data;
-    if (name && !canteens.some(c => c.slug === name)) {
+    if (name && !canteens.some((c) => c.slug === name)) {
       res.status(404).json({ error: "Unknown canteen" });
       return;
     }
-    const matches = name ? quotes.filter(q => q.canteenSlug === name) : quotes;
+    const matches = name ? quotes.filter((q) => q.canteenSlug === name) : quotes;
     res.set("Cache-Control", "no-store").json(matches.slice(0, limit));
   });
 
@@ -82,7 +84,8 @@ export function createApp() {
 
   const handleError: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err.status === 413) res.status(413).json({ error: "Request body too large" });
-    else if (err.status >= 400 && err.status < 500) res.status(400).json({ error: "Invalid JSON request" });
+    else if (err.status >= 400 && err.status < 500)
+      res.status(400).json({ error: "Invalid JSON request" });
     else res.status(500).json({ error: "Could not process the request" });
   };
   app.use(handleError);

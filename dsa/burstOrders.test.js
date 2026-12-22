@@ -16,22 +16,29 @@ it("excludes an exact boundary across an hour", () => {
 });
 
 it("can start a new burst after an old order expires", () => {
-  const orders = ["18:00", "18:04", "18:05", "18:08"].map(time => order("M", time));
+  const orders = ["18:00", "18:04", "18:05", "18:08"].map((time) => order("M", time));
   expect(firstBurstCustomer(orders, 3, 5)).toBe("M");
 });
 
 it("prefers the first completion even if another customer started earlier", () => {
   const orders = [
-    order("X", "14:56"), order("Y", "14:57"), order("X", "14:58"),
-    order("Y", "14:59"), order("Y", "15:00"), order("X", "15:00"),
+    order("X", "14:56"),
+    order("Y", "14:57"),
+    order("X", "14:58"),
+    order("Y", "14:59"),
+    order("Y", "15:00"),
+    order("X", "15:00"),
   ];
   expect(firstBurstCustomer(orders, 3, 6)).toBe("Y");
 });
 
 it("keeps simultaneous orders and removes expired customers independently", () => {
   const orders = [
-    order("A", "08:20"), order("B", "08:20"), order("A", "08:21"),
-    order("B", "08:21"), order("B", "08:21"),
+    order("A", "08:20"),
+    order("B", "08:20"),
+    order("A", "08:21"),
+    order("B", "08:21"),
+    order("B", "08:21"),
   ];
   expect(firstBurstCustomer(orders, 2, 1)).toBe("B");
 });

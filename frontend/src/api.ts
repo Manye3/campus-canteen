@@ -17,7 +17,9 @@ export async function request<T>(path: string, options?: RequestInit): Promise<T
   let response: Response;
   try {
     response = await fetch(`${base}/api/${path}`, {
-      cache: "no-store", signal: AbortSignal.timeout(15000), ...options,
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+      ...options,
     });
   } catch {
     throw new Error("Cannot reach the canteen API. Check your connection and try again.");
