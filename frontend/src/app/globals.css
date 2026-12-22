@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #08735b;
+  --color-line: #dfe6e0;
+  --color-muted: #596962;
+}
+
+body {
+  background: #f6f8f4;
+  color: #162f29;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap { width: min(1032px, 92%); margin: auto; }
+.hero {
+  padding: 38px 0 32px;
+  background: url("/campus.svg") right 55% / auto 94% no-repeat;
+}
+h1 { font-size: clamp(34px, 4vw, 46px); font-weight: 750; letter-spacing: -0.045em; line-height: 1.15; }
+.hero p { color: var(--color-muted); margin-top: 8px; }
+h2, .link, .primary { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+h2 { font-size: 21px; letter-spacing: -0.025em; }
+h2 svg { color: var(--color-brand); width: 22px; }
+h3 { font-weight: 650; font-size: 15px; }
+.row { display: flex; align-items: center; justify-content: space-between; }
+.panel, .summary {
+  padding: 26px 28px;
+  border-radius: 20px;
+  box-shadow: 0 3px 9px #17342606, 0 1px 2px #17342605;
+}
+.panel { background: white; border: 1px solid var(--color-line); }
+button, select { cursor: pointer; }
+button:disabled { cursor: wait; opacity: 0.65; }
+.link { color: var(--color-brand); font-size: 14px; gap: 6px; min-height: 30px; }
+.link:hover { text-decoration: underline; }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+label { font-size: 14px; font-weight: 600; min-width: 0; }
+.field { display: block; position: relative; }
+.field svg, .currency {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 14px;
+  pointer-events: none;
+  color: var(--color-muted);
+}
+.currency { font-size: 17px; font-weight: 500; }
+.field .end { left: auto; right: 14px; }
+.field input { padding-left: 34px; }
+input, select {
+  display: block;
+  color: #192e29;
+  background: white;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #cdd8d1;
+  border-radius: 10px;
+  font-weight: 400;
+  font-size: 16px;
+  padding: 0 13px;
+  height: 46px;
+  margin-top: 6px;
+}
+input::placeholder { color: #76847f; }
+select { appearance: none; padding: 0 40px; }
+.filter select { margin: 0; padding-left: 14px; height: 39px; font-size: 14px; }
+:focus-visible { outline: 3px solid #21a483; outline-offset: 3px; }
+.primary {
+  justify-content: center;
+  color: white;
+  background: var(--color-brand);
+  border-radius: 11px;
+  min-height: 49px;
+  margin-top: 5px;
+}
+.primary:hover { background: #075d4b; }
+.summary {
+  background: #103f35 url("/contours.svg") right top / 205px auto no-repeat;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  padding: 28px 32px;
+  overflow-wrap: anywhere;
+}
+.summary h2 svg { color: #a5efc1; }
+.distance { background: #ffffff12; border: 1px solid #ffffff1f; padding: 13px 16px; border-radius: 12px; margin: 25px 0; }
+.distance svg { color: #a5efc1; }
+.summary dt { color: #e0eee8; }
+.summary dd { font-weight: 600; text-align: right; }
+.summary .row { gap: 12px; }
+.total { border-top: 1px dashed #ffffff55; padding-top: 17px; margin-top: 6px; font-size: 21px; font-weight: 600; }
+.total dd { font-size: 32px; letter-spacing: -0.04em; color: #acf2c0; }
+td, th { padding: 12px 0; border-top: 1px solid var(--color-line); }
+th { color: var(--color-muted); font-weight: 500; }
+td:last-child, th:last-child { text-align: right; }
+td:last-child { font-weight: 650; color: var(--color-brand); }
+
+@media (max-width: 950px) {
+  .hero { background-size: 44% auto; }
+  .panel, .summary { padding: 22px; }
+  .hero p { max-width: 50%; }
+}
+@media (max-width: 767px) {
+  .wrap { width: min(540px, 92%); }
+  .hero { padding: 26px 0 20px; background: none; }
+  .hero p { max-width: 100%; font-size: 15px; }
+  .panel, .summary { padding: 19px 17px; border-radius: 16px; }
+  .pair { gap: 10px; }
+  h2 { font-size: 18px; gap: 6px; }
+  .link { font-size: 13px; }
+  .filter select { font-size: 13px; height: 36px; padding-left: 8px; padding-right: 28px; }
+  .filter .end { right: 8px; }
+  input { padding: 0 9px; }
+  table { font-size: 13px; }
+  td { overflow-wrap: anywhere; }
+}
+@media (max-width: 370px) {
+  .row { flex-wrap: wrap; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
