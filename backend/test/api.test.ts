@@ -45,6 +45,16 @@ it("rejects malformed and oversized requests without exposing a stack trace", as
   await api.post("/api/quotes").send({ data: "x".repeat(5000) }).expect(413);
 });
 
+it("does not reflect an arbitrary browser origin in the CORS response", async () => {
+  const res = await request(createApp()).get("/api/canteens").set("Origin", "https://other.example");
+  expect(res.headers["access-control-allow-origin"]).toBe(process.env.CLIENT_ORIGIN || "http://localhost:3000");
+});
+
+it("rejects compressed bodies instead of expanding untrusted data", async () => {
+  await request(createApp()).post("/api/quotes").set("Content-Encoding", "gzip")
+    .send(valid).expect(400, { error: "Invalid JSON request" });
+});
+
 it("rejects unknown canteens, ambiguous filters and free orders outside the radius", async () => {
   const api = request(createApp());
   await api.post("/api/quotes").send({ ...valid, canteenSlug: "absent" }).expect(404);

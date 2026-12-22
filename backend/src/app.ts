@@ -23,7 +23,7 @@ export function createApp() {
 
   app.disable("x-powered-by");
   app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:3000", methods: ["GET", "POST"] }));
-  app.use(express.json({ limit: "4kb" }));
+  app.use(express.json({ limit: "4kb", inflate: false }));
 
   app.get("/api/canteens", (_req, res) => {
     res.json(canteens);

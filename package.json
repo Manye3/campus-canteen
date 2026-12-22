@@ -1,5 +1,6 @@
 {
   "name": "campus-canteen",
+  "type": "module",
   "private": true,
   "workspaces": [
     "backend",
@@ -7,7 +8,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
-    "test": "vitest run backend frontend dsa",
+    "test": "vitest run backend/test frontend/src dsa",
     "lint": "biome lint backend/src backend/test frontend/src dsa",
     "typecheck": "tsc -p backend --noEmit && tsc -p frontend --noEmit",
     "build": "npm run build --workspaces"
