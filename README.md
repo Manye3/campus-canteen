@@ -6,6 +6,14 @@ Check what a campus canteen delivery will cost before ordering. Pick a canteen, 
 
 The live demo uses Express for validation, pricing and quote history. Select **Load example**, then **Get delivery quote**. A ₹120 cart at North Canteen, 1,100 m away at 22:30, should come to **₹188.50**. The example fills in the form without requesting your location.
 
+## Optional tools
+
+- **Cart tips** use the returned fees to show how much extra food fits the same total. Near ₹500, the tip subtracts the cost of extra food from the delivery and night fees waived. It never changes the quote.
+- **Saved locations** lets you name the current coordinates, reuse them or delete them. Only the coordinates are sent when you request a quote.
+- **Rate & compare** lets you score each shop from 1 to 5 for quality, taste and service. A category needs two rated shops before a leader appears. Overall compares fully rated shops with equal weight, and ties show every leader.
+
+Location names, saved coordinates and personal scores stay in this browser's local storage. Anyone using the same browser profile can see them. Clear site data to remove them all.
+
 ## Run locally
 
 Use Node.js 24 or newer and npm 11. From the repository root run

@@ -2,17 +2,20 @@
 
 import {
   Bike,
+  Bookmark,
   BookOpen,
   ChevronDown,
   ClipboardList,
   Crosshair,
   ReceiptText,
+  Star,
   Store,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, type Canteen, isPreview, type Quote } from "../api";
 import { toPaise } from "../money";
+import { Ratings, SavedLocations } from "../personal";
 import { QuoteSummary, RecentQuotes } from "../quotes";
 
 function Header() {
@@ -75,6 +78,7 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [quote, setQuote] = useState<Quote | null>(null);
   const [lastSaved, setLastSaved] = useState("");
+  const [panel, setPanel] = useState<"places" | "ratings" | null>(null);
   const locationRequest = useRef(0);
   const summary = useRef<HTMLElement>(null);
 
@@ -215,11 +219,22 @@ export default function Home() {
               </div>
             )}
             <fieldset className="grid gap-4 min-w-0" disabled={busy}>
-              <label>
-                Canteen
+              <div>
+                <div className="row">
+                  <label htmlFor="canteen">Canteen</label>
+                  <button
+                    type="button"
+                    className="link"
+                    disabled={!slug}
+                    onClick={() => setPanel("ratings")}
+                  >
+                    <Star size={16} /> Rate &amp; compare
+                  </button>
+                </div>
                 <span className="field">
                   <Store size={18} />
                   <select
+                    id="canteen"
                     required
                     disabled={!slug}
                     value={slug}
@@ -236,7 +251,7 @@ export default function Home() {
                   </select>
                   <ChevronDown size={17} className="end" />
                 </span>
-              </label>
+              </div>
               <div className="pair">
                 <label>
                   Cart value
@@ -256,13 +271,7 @@ export default function Home() {
                   <input type="time" required value={time} onChange={(e) => setTime(e.target.value)} />
                 </label>
               </div>
-              <div className="row border-t border-line pt-4">
-                <h3>Delivery location</h3>
-                <button type="button" className="link" onClick={locate} disabled={locating}>
-                  <Crosshair size={16} />
-                  {locating ? "Locating…" : "Use my location"}
-                </button>
-              </div>
+              <h3 className="border-t border-line pt-4">Delivery location</h3>
               <div className="pair">
                 <label>
                   Latitude
@@ -297,6 +306,22 @@ export default function Home() {
                   />
                 </label>
               </div>
+              <div className="row flex-wrap gap-x-2">
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => {
+                    cancelLocation();
+                    setPanel("places");
+                  }}
+                >
+                  <Bookmark size={16} /> Saved locations
+                </button>
+                <button type="button" className="link" onClick={locate} disabled={locating}>
+                  <Crosshair size={16} />
+                  {locating ? "Locating…" : "Use my location"}
+                </button>
+              </div>
               {error && (
                 <p role="alert" className="bg-red-50 rounded-lg p-3 text-sm text-red-800">
                   {error}
@@ -315,6 +340,30 @@ export default function Home() {
           </section>
         </div>
         <RecentQuotes canteens={canteens} lastSaved={lastSaved} />
+        {panel === "places" && (
+          <SavedLocations
+            lat={lat}
+            lon={lon}
+            onClose={() => setPanel(null)}
+            onUse={(place) => {
+              setLat(String(place.lat));
+              setLon(String(place.lon));
+              clearResult();
+              setPanel(null);
+            }}
+          />
+        )}
+        {panel === "ratings" && (
+          <Ratings
+            canteens={canteens}
+            onClose={() => setPanel(null)}
+            onUse={(next) => {
+              if (next !== slug) clearResult();
+              setSlug(next);
+              setPanel(null);
+            }}
+          />
+        )}
       </main>
     </>
   );
