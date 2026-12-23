@@ -1,6 +1,7 @@
-import { ChevronDown, History, MapPinned, ReceiptText, Truck } from "lucide-react";
+import { ChevronDown, History, Lightbulb, MapPinned, ReceiptText, Truck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, type Canteen, type Quote } from "./api";
+import { cartTip } from "./cart-tip";
 import { inr } from "./money";
 
 function distance(meters: number) {
@@ -8,6 +9,7 @@ function distance(meters: number) {
 }
 
 export function QuoteSummary({ quote, busy }: { quote: Quote | null; busy: boolean }) {
+  const tip = quote && cartTip(quote);
   const charges = [
     ["Cart value", quote?.cartValue],
     ["Small order surcharge", quote?.smallOrderSurcharge],
@@ -49,9 +51,18 @@ export function QuoteSummary({ quote, busy }: { quote: Quote | null; busy: boole
           </div>
         </dl>
       </div>
-      <p className="flex items-center gap-2 text-sm text-[#c2efcc] mt-5">
-        <Truck size={18} /> Free delivery on orders of ₹500 or more
-      </p>
+      <div aria-live="polite" className="flex items-center gap-2 text-sm text-[#c2efcc] mt-5">
+        {tip ? (
+          <>
+            <Lightbulb size={19} className="shrink-0" />
+            {tip}
+          </>
+        ) : (
+          <>
+            <Truck size={18} /> Free delivery on orders of ₹500 or more
+          </>
+        )}
+      </div>
     </>
   );
 }
