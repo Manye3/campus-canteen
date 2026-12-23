@@ -2,9 +2,9 @@
 
 Check what a campus canteen delivery will cost before ordering. Pick a canteen, enter a cart amount and a delivery location, then get an itemised quote. You can also filter recent quotes by canteen.
 
-[Try the live preview](https://manye3.github.io/campus-canteen/) · [Browse the API](backend/src/app.ts) · [Burst Orders](dsa/burstOrders.js)
+[Try CampusBite](https://campus-canteen-three.vercel.app/) · [Live canteen API](https://campus-canteen-three.vercel.app/api/canteens) · [Burst Orders](dsa/burstOrders.js)
 
-GitHub Pages hosts the frontend only. The preview uses the same canteens, pricing function and history code in the browser. It keeps quotes in the tab until reload. Run the project locally to use the Express API, server-side validation and shared history.
+The live demo uses Express for validation, pricing and quote history. Select **Load example**, then **Get delivery quote**. A ₹120 cart at North Canteen, 1,100 m away at 22:30, should come to **₹188.50**. The example fills in the form without requesting your location.
 
 ## Run locally
 
@@ -16,8 +16,6 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). The API runs on [localhost:4000](http://localhost:4000/api/canteens). The defaults work without any environment files.
-
-**Try it from anywhere.** Select **Load example**, then **Get delivery quote**. A ₹120 cart at North Canteen, 1,100 m away at 22:30, should come to **₹188.50**. The example replaces the form fields without requesting your location.
 
 ## How it works
 
@@ -70,18 +68,20 @@ For custom settings copy the relevant `.env.example` to `.env` in the same direc
 | `backend/.env` | `CLIENT_ORIGIN` | `http://localhost:3000` | Allowed browser origin, without a trailing slash |
 | `backend/.env` | `PORT` | `4000` | API port |
 
-For a single Node web service, use `npm ci --include=dev && npm run build` as the build command and `npm start` as the start command from the repository root. Leave `NEXT_PUBLIC_API_URL` unset. Next.js exports the page to `frontend/out` and Express serves it alongside the API. After a local production build, open http://localhost:4000. Use HTTPS for browser location access outside localhost.
+**Vercel** builds both workspaces from the repository root using `vercel.json`. The static Next.js export is served from `frontend/out`. The function in `api/[endpoint].js` sends all three routes to the same Express app. Keep `NEXT_PUBLIC_API_URL` unset for same-origin requests and set `CLIENT_ORIGIN` to the public site origin. Leave service auto-detection off so the frontend and API keep their shared paths.
+
+**Local production build** — run `npm run build`, then `npm start` from the repository root. Express serves the exported page alongside the API at http://localhost:4000. Use HTTPS for browser location access outside localhost.
 
 For separate hosting, set `NEXT_PUBLIC_API_URL` to the API origin before building the frontend. Set `CLIENT_ORIGIN` to the frontend origin on the API server.
 
-Only the GitHub Pages build uses `NEXT_PUBLIC_PREVIEW=true`. It exports the site under `/campus-canteen` with `npm run build -w frontend`. The `gh-pages` branch contains that export and a `.nojekyll` file. Leave this flag unset for the full app.
+The separate [GitHub Pages preview](https://manye3.github.io/campus-canteen/) uses `NEXT_PUBLIC_PREVIEW=true` and runs the same pricing logic in the browser. Its history resets on reload. Leave this flag unset for the full app.
 
 ## Limitations
 
-API history is public, shared and kept in one process. Restarting the API clears it. Keeping 20 quotes per canteen bounds memory while preserving each filtered list. The server uses the submitted coordinates for distance and leaves them out of the saved quote. Delivery uses straight-line distance, and the time is interpreted as entered on the device.
+Quote history is public and held in memory per server instance. It resets on restart and can differ between instances. Keeping 20 quotes per canteen bounds memory while preserving each filtered list. The server uses the submitted coordinates for distance and leaves them out of the saved quote. Delivery uses straight-line distance, and the time is interpreted as entered on the device.
 
 For longer-term use, I would add persistent storage with a retention policy and request rate limits. I would also add browser tests to the repository for location permissions and failed requests.
 
 ## AI assistance
 
-I chose a small app with a separate Express API and in-memory history. I used OpenAI Codex to review the requirements, implement the frontend, API and Burst Orders function, write tests and documentation, and resolve dependency issues. Codex ran the automated checks, published the repository and tested the GitHub Pages preview.
+I chose a small app with a separate Express API and in-memory history. I used OpenAI Codex to review the requirements, implement the frontend, API and Burst Orders function, write tests and documentation, and resolve dependency issues. Codex ran the automated checks, published the repository, deployed the app and verified the live quote flow.
